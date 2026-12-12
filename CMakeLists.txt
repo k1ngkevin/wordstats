@@ -4,6 +4,7 @@ project(word-stats LANGUAGES CXX)
 add_executable(wordstats
     src/main.cpp
     src/str_utils.cpp
+    src/analyzer.cpp
 )
 
 set(CMAKE_CXX_STANDARD 17)

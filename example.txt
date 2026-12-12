@@ -1,6 +1,0 @@
-blue
-yellow
-violet
-red
-green orange
-these are some colors
