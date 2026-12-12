@@ -69,3 +69,4 @@ Testing/
 
 *.txt
 !CMakeLists.txt
+!count_1w.txt

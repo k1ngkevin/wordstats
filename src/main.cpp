@@ -4,6 +4,7 @@
 #include <iostream>
 #include <string>
 #include <string_view>
+#include <vector>
 
 int main(int argc, char *argv[]) {
     if (argc < 2) {
@@ -35,15 +36,35 @@ int main(int argc, char *argv[]) {
 
     std::string s;
     int wordCount{0};
-    frequencyTable table;
+    LocalFrequencyTable localTable;
 
     while (std::getline(file, s)) {
         wordCount += countWords(s);
-        analyzeLine(s, table);
+        analyzeLine(s, localTable);
     }
+
+    GlobalFrequencyTable globalTable =
+        initGlobalFrequencyTable("data/count_1w.txt");
+
+    size_t n{5};
+    WordFrequencyHeap rarestWords = nRarestWords(n, localTable, globalTable);
 
     file.close();
     std::cout << "word count: " << wordCount << '\n';
-    std::cout << "unique words: " << table.size() << '\n';
+    std::cout << "unique words: " << localTable.size() << '\n';
+    std::cout << "top " << n << " rarest words: \n";
+
+    int count{0};
+
+    std::vector<WordFrequency> words;
+    while (!rarestWords.empty()) {
+        words.push_back(rarestWords.top());
+        rarestWords.pop();
+    }
+
+    for (auto it = words.rbegin(); it != words.rend(); it++) {
+        std::cout << ++count << ". " << it->second << '\n';
+    }
+
     return 0;
 }
